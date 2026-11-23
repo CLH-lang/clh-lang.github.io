@@ -1,0 +1,71 @@
+.lh-hero-deck {
+  position: absolute;
+  top: 50%;
+  right: 3%;
+  width: min(49%, 54rem, 92svh);
+  aspect-ratio: 1.25;
+  isolation: isolate;
+  transform: translate3d(var(--hero-subject-x, 0%), calc(-50% + var(--hero-subject-y, 0%)), 0) scale(var(--hero-subject-scale, 1));
+}
+.lh-hero-card {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  gap: .35em;
+  width: 45%;
+  min-height: 55%;
+  padding: clamp(10px, 1.5vw, 24px);
+  border: 1px solid #ac8a60a6;
+  border-radius: clamp(11px, 1.4vw, 22px);
+  background: linear-gradient(145deg, #fffaf0, #e9dcc9);
+  color: #453426;
+  box-shadow: 0 12px 30px #49352224, inset 0 1px 0 #fffc;
+  font: inherit;
+  font-size: clamp(.85rem, 1.35vw, 1.42rem);
+  transform: translate(var(--drag-x, 0px), var(--drag-y, 0px)) rotate(var(--tilt));
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.lh-hero-card strong { margin-bottom: .25em; color: #604326; }
+.lh-hero-card:active { cursor: grabbing; }
+.lh-hero-card:focus-visible { outline: 2px solid #76512e; outline-offset: 4px; }
+.lh-hero-card.is-front { z-index: 2; }
+.lh-hero-tools { left: 3%; top: 31%; --tilt: -12deg; text-align: left; }
+.lh-hero-skills { right: 3%; top: 34%; --tilt: 12deg; text-align: right; }
+.lh-hero-portrait { left: 26%; top: 3%; width: 48%; padding: clamp(6px, .8vw, 12px); --tilt: 5deg; }
+.lh-hero-portrait img { display: block; width: 100%; height: auto; border-radius: 9px; pointer-events: none; }
+@media (max-width: 900px) {
+  .hero-scroll:has(.lh-hero-deck) .hero-stage { display: flex; flex-direction: column; min-height: 100svh; padding-block: clamp(90px, 13svh, 150px) 44px; }
+  .hero-scroll:has(.lh-hero-deck) .hero-copy { position: relative; inset: auto; order: 0; margin-inline: var(--page-x); }
+  .hero-scroll:has(.lh-hero-deck) .hero-mask { position: relative; inset: auto; order: 1; display: block; margin-top: 36px; }
+  .hero-scroll:has(.lh-hero-deck) .hero-visual { height: auto; background: transparent; }
+  .lh-hero-deck { position: relative; inset: auto; width: min(90%, 35rem); margin-inline: auto; transform: none; }
+}
+
+.lh-resume-link.glass-action {
+  --glass-action-tint: #604328;
+  --glass-action-hover: #795738;
+  --glass-action-ink: #fff8ea;
+  margin-inline-start: clamp(12px, 2vw, 28px);
+}
+.lh-resume-dialog {
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 20px);
+  margin: auto;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid #b39574;
+  border-radius: 18px;
+  background: #f7f2ea;
+}
+.lh-resume-dialog::backdrop { background: #19130fd0; }
+.lh-resume-dialog form { display: flex; justify-content: flex-end; margin: 0 0 6px; }
+.lh-resume-dialog button { width: 36px; height: 36px; border: 1px solid #a9856166; border-radius: 50%; background: white; color: #493525; cursor: pointer; }
+.lh-resume-dialog img {
+  display: block;
+  width: min(853px, calc(100vw - 44px), calc((100dvh - 82px) * 853 / 1207));
+  height: auto;
+}
+body:has(.lh-resume-dialog[open]) { overflow: hidden; }

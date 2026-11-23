@@ -1,0 +1,24 @@
+.lh-selected-projects{position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,9svh,120px) 0 36px;text-align:center;color:#322923;scroll-margin-top:40px}
+.lh-project-grain{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(55deg,#fff4d3,#fff9f0,#fffbf9,#fff,#fff4da)}
+.lh-project-grain canvas{display:block;width:100%;height:100%}
+.lh-selected-projects h2{margin:0 12px 12px;font-family:Georgia,serif;font-weight:400;font-size:clamp(2.35rem,5vw,5.5rem);letter-spacing:-.045em;line-height:1.1}
+.lh-project-stage{position:relative;display:grid;place-items:center;min-height:calc(min(72vw,112svh,87rem)*.5625 + 62px);touch-action:pan-y}
+.lh-project-folder{position:absolute;isolation:isolate;width:min(72vw,112svh,87rem);margin:0;transform:translateX(var(--shift,0)) rotate(var(--tilt,0deg)) scale(var(--scale,1));transition:transform .57s cubic-bezier(.22,.75,.22,1);padding:8px 9px 15px}
+.lh-project-folder[data-position="0"]{z-index:2}
+.lh-project-folder[data-position="-1"]{--shift:-74%;--tilt:-11deg;--scale:.59}
+.lh-project-folder[data-position="1"]{--shift:74%;--tilt:11deg;--scale:.59}
+.lh-project-folder::before,.lh-project-folder::after{content:"";position:absolute;pointer-events:none;border:1px solid #ffffffe0;box-shadow:inset 0 1px 1px #fff9,0 8px 24px #50392122}
+.lh-project-folder::before{z-index:-1;inset:0 0 0;border-radius:24px;background:linear-gradient(145deg,#fffc,color-mix(in srgb,var(--folder-color) 52%,transparent))}
+.lh-project-folder::after{z-index:1;inset:auto -3px -3px;height:14%;border-radius:12px 12px 24px 24px;background:linear-gradient(180deg,color-mix(in srgb,var(--folder-color) 30%,#ffffff50),color-mix(in srgb,var(--folder-color) 48%,#ffffff25));backdrop-filter:blur(7px)}
+.lh-project-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;transition:transform .48s cubic-bezier(.22,.76,.25,1.18)}
+.lh-project-folder:has(.lh-project-link:is(:hover,:focus-visible)) .lh-project-cover{transform:translateY(clamp(-34px,-2.2vw,-12px))}
+.lh-project-link{position:absolute;right:-8px;bottom:-5px;z-index:2;display:grid;place-items:center;overflow:hidden;width:clamp(44px,5vw,66px);aspect-ratio:1;border-radius:50%;border:1px solid #fff;background:#fffffff0;color:#322923;font-size:clamp(1.4rem,2.7vw,2rem);line-height:1;box-shadow:0 5px 16px #51382e36;transition:background-color .2s,color .2s}
+.lh-project-link:is(:hover,:focus-visible){background:var(--folder-color);color:white}
+.lh-project-link:is(:hover,:focus-visible) span{animation:lh-arrow-sweep .34s ease-out}
+@keyframes lh-arrow-sweep{0%,100%{transform:translate(0);opacity:1}49%{transform:translate(55%,-55%);opacity:0}50%{transform:translate(-55%,55%);opacity:0}}
+.lh-project-controls{position:relative;display:flex;justify-content:center;align-items:center;gap:18px;font-variant-numeric:tabular-nums}
+.lh-project-controls button{width:46px;height:44px;border:1px solid #80674655;border-radius:999px;background:#fff7;color:#59422f;font-size:1.35rem;cursor:pointer}
+.lh-project-controls button:hover{background:#fff}
+@media(max-width:650px){.lh-project-folder{width:82vw;padding:5px 5px 10px}.lh-project-stage{min-height:calc(82vw*.5625 + 52px)}}
+@media(prefers-reduced-motion:reduce){.lh-project-folder,.lh-project-cover,.lh-project-link{transition:none}.lh-project-link:is(:hover,:focus-visible) span{animation:none}}
+.lh-folder-tab{position:absolute;z-index:-1;left:20px;top:-10px;width:22%;height:17px;border:1px solid #fffc;border-bottom:0;border-radius:12px 18px 0 0;background:color-mix(in srgb,var(--folder-color) 34%,#fff);box-shadow:inset 0 1px 1px #fff9}

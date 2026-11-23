@@ -1,0 +1,35 @@
+.lh-title-echo {
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+}
+
+.lh-title-echo__front,
+.lh-title-echo__copy {
+  display: block;
+  font: inherit;
+}
+
+.lh-title-echo__front {
+  position: relative;
+  transition: translate 160ms ease-out;
+}
+
+.lh-title-echo__copy {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--lh-echo-color, #a47c4d);
+  filter: blur(var(--lh-echo-blur, 0px));
+  transition: translate var(--lh-echo-lag, 320ms) ease-out, opacity 220ms ease-out;
+}
+
+.lh-title-echo__copy * {
+  color: inherit !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-title-echo__copy { display: none; }
+  .lh-title-echo__front { translate: none !important; transition: none; }
+}
